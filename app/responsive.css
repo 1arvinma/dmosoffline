@@ -35,10 +35,12 @@
  .dice-result{flex:1 1 150px;min-width:0;max-width:100%;text-align:right}
  .dice-tray.floating{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;width:min(440px,calc(100vw - 24px))}
  dialog{width:min(740px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:20px;margin:auto;overscroll-behavior:contain}
- dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+ /* Unknown/new dialogs must remain scrollable even without a managed body. */
+ dialog[open]{display:block;overflow:auto}
+ dialog[open]:is(#modal,.pack-dialog,.scene-dialog){display:flex;flex-direction:column;overflow:hidden}
  .dialog-head{gap:12px;flex:0 0 auto;margin-bottom:14px}.dialog-head h2{font-size:clamp(19px,3vw,23px);overflow-wrap:anywhere}.dialog-head button{flex:0 0 auto;min-width:44px;min-height:44px}
- #modal-form{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
- #modal-form>.form-grid{overflow:auto;min-height:0;min-width:0;padding:4px;overscroll-behavior:contain;scrollbar-gutter:stable}
+ #modal-form{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+ #modal-form>.form-grid{flex:1 1 auto;overflow:auto;min-height:0;min-width:0;padding:4px;overscroll-behavior:contain;scrollbar-gutter:stable}
  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .form-actions{flex:0 0 auto;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
  #toast{max-width:calc(100vw - 24px);right:12px;top:calc(12px + env(safe-area-inset-top));overflow-wrap:anywhere}
@@ -95,3 +97,33 @@
 
 .pack-dialog>[role=status],.pack-dialog-form>[role=status]{flex:0 0 auto;max-height:22vh;overflow:auto;overflow-wrap:anywhere;margin:8px 0}
 .pack-dialog [role=status]:empty{display:none}
+
+/* Every managed dialog has one shrinking scroll region and reachable actions. */
+@media screen {
+ dialog[open]{max-height:calc(var(--dialog-viewport-height,100dvh) - 24px)}
+ .scene-dialog .scene-dialog-body{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;padding:4px;overscroll-behavior:contain;scrollbar-gutter:stable}
+ .scene-dialog .scene-form{display:flex;flex:1 1 auto;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+ .scene-dialog .scene-form>.scene-dialog-body{display:block}
+ .scene-dialog .scene-error:empty{display:none}
+ .scene-dialog .scene-error{flex:0 0 auto;max-height:22dvh;overflow:auto;margin:8px 0;overflow-wrap:anywhere}
+ .scene-dialog .form-actions{flex:0 0 auto;background:var(--panel)}
+ dialog .dialog-head,.pack-dialog>h2{max-height:25dvh;overflow:auto;flex-shrink:0}
+ :is(.pack-dialog-body,.scene-dialog-body,#modal-form>.form-grid){-webkit-overflow-scrolling:touch;scroll-padding-block:12px}
+ :is(.scene-link-list,.note-body,.book-page,.table-scroll,.command-log){overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+ /* Native select menus retain OS touch, wheel and keyboard scrolling. */
+ select{touch-action:auto}select[multiple],select[size]:not([size="1"]){overflow:auto;max-height:40dvh}
+ .form-grid>.span2{grid-column:1/-1}
+ @media(max-width:600px){dialog[open]{max-height:calc(var(--dialog-viewport-height,100dvh) - 16px)}}
+ /* With the keyboard open or very short windows, allow the whole dialog to scroll. */
+ @media(max-height:360px){
+  dialog[open]:is(#modal,.pack-dialog,.scene-dialog){display:block;overflow:auto}
+  #modal-form,.pack-dialog-form,.scene-dialog .scene-form{display:block;overflow:visible}
+  #modal-form>.form-grid,.pack-dialog-body,.scene-dialog .scene-dialog-body{overflow:visible}
+ }
+}
+
+@media screen {
+ .short-viewport dialog[open]:is(#modal,.pack-dialog,.scene-dialog){display:block;overflow:auto}
+ .short-viewport :is(#modal-form,.pack-dialog-form,.scene-dialog .scene-form){display:block;overflow:visible}
+ .short-viewport :is(#modal-form>.form-grid,.pack-dialog-body,.scene-dialog .scene-dialog-body){overflow:visible}
+}
