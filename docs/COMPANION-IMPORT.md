@@ -11,6 +11,6 @@ Mapped fields: name, ancestry name, class and subclass (including multiclass ass
 
 Supported input is the JSON-based character `.cah` shape with `jsonType: character` and class `jobs`, including JSON-encoded class/race definitions. Other Companion export types and invalid/out-of-range values are rejected. Characters above DMOS's level 20 limit are unsupported. Files are treated as data; imports never execute code or fetch remote links.
 
-Imported characters use ordinary campaign storage and existing backups/exports. No additional permissions, services or dependencies were added. The public release contains only synthetic test fixtures, never a player's supplied file or character data.
+Imported characters use ordinary campaign storage and existing backups/exports. No additional permissions, services or dependencies were added. Regression tests use synthetic fixtures.
 
-Validation: 119 automated tests passed, covering encoded definitions, multiclass save/export round trips, zero HP, player notes/resources, range limits, explicit review and file-drop routing. A supplied export was checked through the actual preview and cancelled without adding it. At 360×640, the review body scrolled to its end and the action buttons remained inside the viewport. No physical-device import or installer upgrade is claimed.
+Validation: 119 automated tests passed, covering encoded definitions, multiclass save/export round trips, zero HP, player notes/resources, range limits, explicit review and file-drop routing. The import preview was checked at phone size. At 360×640, the review body scrolled to its end and the action buttons remained inside the viewport. No physical-device import or installer upgrade is claimed.

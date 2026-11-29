@@ -3,7 +3,7 @@
 Original work in progress: Quest LLC / quest.rasht.
 Artwork: Mopodraws.
 
-The project owner authorized EF content/artwork and derived app indexes/notes under Creative Commons Attribution 4.0 International:
+EF content, artwork and derived app indexes/notes are licensed under Creative Commons Attribution 4.0 International:
 https://creativecommons.org/licenses/by/4.0/
 https://creativecommons.org/licenses/by/4.0/legalcode
 

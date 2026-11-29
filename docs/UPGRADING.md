@@ -6,16 +6,14 @@ Export a **full workspace** in Updates & recovery, close DMOS and run the newer 
 New installers compare the installed DisplayVersion and reject a downgrade. This cannot change the already published 1.2.0 installer's behavior: avoid using that old installer to overwrite a newer version.
 
 ## Android
-Install the newer APK **over** the existing DMOS Table app. Do not uninstall first or clear app data. The package remains `com.dmos.table`; release version codes must increase and release APKs must keep the existing public-edition signing certificate. The OS checks that identity. A differently signed APK is not an in-place update.
-
-Private DMOS Local is a separate package/profile. Export/import to move between editions; updating DMOS Table cannot automatically read private-edition storage.
+Install the newer APK **over** the existing DMOS Table app. Do not uninstall first or clear app data. The package remains `com.dmos.table`; release version codes must increase and release APKs must keep the existing signing certificate. The OS checks that identity. A differently signed APK is not an in-place update.
 
 ## Save protection
 On first launch after an upgrade, the exact original workspace is copied to a separate local pre-upgrade recovery slot before migration. Record IDs, live combat references, preferences and active campaign are preserved. If the recovery copy cannot fit, editing pauses until the original is exported successfully. Cancelling that native export keeps the original locked and unchanged. Browser-only flows also require confirmation that the backup download finished before editing or replacement proceeds.
 
 Updates & recovery can download that recovery slot. Full workspace exports now include preferences, active campaign and save/app version metadata. **Restore full backup** replaces the workspace only after an explicit confirmation and a successful export of the current save. Normal campaign Import still adds copies instead of replacing preferences. Exports made before 1.2.1 may lack preferences; the original on-device workspace and pre-upgrade copy preserve them when available.
 
-Unsupported/newer saves stay protected; they are not silently reset or overwritten. Install the matching newer app, download the untouched original, or explicitly restore a supported backup. Browser storage can still be cleared by the user/OS: keep external backups. Pre-upgrade copies and exports contain private campaign data and must never be attached to public releases.
+Unsupported/newer saves stay protected; they are not silently reset or overwritten. Install the matching newer app, download the untouched original, or explicitly restore a supported backup. Browser storage can still be cleared by the user/OS: keep external backups. Keep recovery copies in a suitable backup location.
 
 ## Offline updates
 There is no background updater or automatic download/installation. The release button opens the project's fixed GitHub releases page in the device browser; the app itself remains offline. Download the matching installer/APK and verify published SHA-256 checksums. This also works with files transferred by USB.
@@ -30,4 +28,4 @@ There is no background updater or automatic download/installation. The release b
 7. For rollback, use a separate profile and a pre-upgrade backup. Do not point older binaries at a live newer save.
 
 ### Google Play signing continuity
-If Play App Signing is enrolled later, choose a signing strategy that preserves the existing public APK certificate for in-place updates. A Google-signed build using a different app-signing key will not normally install over these directly distributed APKs. The local file named as an upload key is also the signer of current direct APKs; do not replace that identity casually. Resolve this in Play Console before public rollout. Never publish the keystore or its password.
+If Play App Signing is enrolled later, choose a signing strategy that preserves the existing public APK certificate for in-place updates. A Google-signed build using a different app-signing key will not normally install over these directly distributed APKs. Preserve signing continuity for existing installations. Never publish the keystore or its password.

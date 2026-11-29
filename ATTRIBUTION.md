@@ -10,9 +10,9 @@ SRD PDFs are unmodified. Search indexes are generated text extracts with normali
 
 ## EF Alpha Races
 EF Alpha Races / The EverChanging EverFlame: original work in progress by **Quest LLC / quest.rasht**. **Artwork by Mopodraws.**
-Content and artwork: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as authorized by the project owner. Preserve both credits, link the license and indicate changes. PDF unmodified; preview JPEGs, reviewed search index and app reminders are adaptations. Alpha material may change. Downstream modifications do not imply creator endorsement. See content/EF-LICENSE.md.
+Content and artwork: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Preserve both credits, link the license and indicate changes. PDF unmodified; preview JPEGs, reviewed search index and app reminders are adaptations. Alpha material may change. Downstream modifications do not imply creator endorsement. See content/EF-LICENSE.md.
 
 ## Software
 DMOS code: Unlicense (LICENSE). PDF.js 6.4.299 legacy: Apache-2.0 plus bundled font, character-map, ICC and WASM notices, retained under app/viewer/pdfjs in full bundles. Electron 45.0.0: MIT and bundled third-party notices, retained in Windows packages. These notices are not replaced by DMOS's Unlicense.
 
-Commercial rulebooks, personal campaigns and signing material are not covered by these licenses and are not included.
+
