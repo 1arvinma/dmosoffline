@@ -1,4 +1,4 @@
-# DMOS Offline 1.4.2 — open source
+# DMOS Offline 1.4.3 — open source
 
 Offline campaign management for Windows, Android and the browser. Party sheets, legacy imports, player forms with unique score assignment, combat, journals, generators, touch dice, sheet export/share and native media commands. No Ollama, cloud AI, account or runtime server required by the packaged apps.
 
@@ -67,3 +67,5 @@ Drop PDFs or a DMOS content ZIP anywhere. Drop player/party JSON on Party, and c
 ## Updating an installed app
 
 Export a full workspace backup, close DMOS Table, then run the new Windows installer. It reuses the registered installation directory and shortcuts, retains the DMOS Table data profile, and blocks downgrades. There is no need to uninstall. On Android, install the newer APK over DMOS Table; do not uninstall or clear storage. Package name and signing certificate stay the same. The older DMOS Local private edition has separate storage; move campaigns with exports instead of uninstalling it first.
+
+5e Companion characters: Party → Import character files accepts `.cah` exports alongside DMOS JSON. Review final ability scores, HP and AC before adding. The original export stays on your device; no account connection is needed.

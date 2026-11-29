@@ -127,3 +127,5 @@
  .short-viewport :is(#modal-form,.pack-dialog-form,.scene-dialog .scene-form){display:block;overflow:visible}
  .short-viewport :is(#modal-form>.form-grid,.pack-dialog-body,.scene-dialog .scene-dialog-body){overflow:visible}
 }
+
+.companion-review{border:0;margin:0;padding:0;min-width:0}.companion-review:disabled{opacity:.65}
