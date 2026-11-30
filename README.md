@@ -1,5 +1,8 @@
 # DMOS Offline 1.5.0
 
+[![Downloads](https://img.shields.io/github/downloads/1arvinma/dmosoffline/total)](https://github.com/1arvinma/dmosoffline/releases)
+[![Give feedback](https://img.shields.io/badge/Give_feedback-GitHub_Issues-aaca79)](https://github.com/1arvinma/dmosoffline/issues/new/choose)
+
 An offline campaign manager for Windows and Android, with a browser version for development.
 
 - Campaigns, party sheets, combat, journals, dice and generators.
@@ -14,6 +17,14 @@ An offline campaign manager for Windows and Android, with a browser version for 
 ## Install or update
 
 Download **Windows Setup** or the **Android APK** from [Releases](https://github.com/1arvinma/dmosoffline/releases). Export a full workspace backup, close DMOS, then install the update over the existing app. Keep Android app storage intact. [Upgrade guide](docs/UPGRADING.md).
+
+## Help shape DMOS
+
+Testing DMOS at your table? [Share feedback, report a bug, or suggest a feature](https://github.com/1arvinma/dmosoffline/issues/new/choose). Tell us your app version, Windows or Android, what worked, and what got in the way. Feedback on phone usability, player invites, imports, character calculations and running real sessions is especially useful.
+
+Use a made-up example when a report needs a character or campaign. Check [existing reports](https://github.com/1arvinma/dmosoffline/issues) before opening a new one. Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the [community guidelines](CODE_OF_CONDUCT.md).
+
+The download counter counts GitHub release asset downloads, including repeat downloads; it is not a count of players or active installations.
 
 ## Party files
 
