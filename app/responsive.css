@@ -131,3 +131,5 @@
 .companion-review{border:0;margin:0;padding:0;min-width:0}.companion-review:disabled{opacity:.65}
 
 .stats-config{border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}.stats-config #stats-preview{white-space:pre-line}input[readonly]{opacity:.85;background:var(--raised)}
+
+.session-character{margin:14px 0;padding:12px 0;border-block:1px solid var(--border,#3c493d);min-width:0}.resource-list>div{margin-top:8px}.feedback-preview{display:block;max-width:100%;max-height:45vh;object-fit:contain;border:1px solid #617084;border-radius:8px}.topbar-right{flex-wrap:wrap}.session-character button{min-height:44px}
