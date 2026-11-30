@@ -1,8 +1,10 @@
-# DMOS Offline 1.4.4
+# DMOS Offline 1.5.0
 
 An offline campaign manager for Windows and Android, with a browser version for development.
 
 - Campaigns, party sheets, combat, journals, dice and generators.
+- Automatic HP, armor class and passive Perception, with recorded/custom overrides.
+- Readable DM reminders and imported character details.
 - Session Board with Prepare, Ready and Played columns.
 - Player forms and 5e Companion character imports.
 - Local books, PDF search and optional content packs.

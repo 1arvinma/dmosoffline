@@ -129,3 +129,5 @@
 }
 
 .companion-review{border:0;margin:0;padding:0;min-width:0}.companion-review:disabled{opacity:.65}
+
+.stats-config{border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}.stats-config #stats-preview{white-space:pre-line}input[readonly]{opacity:.85;background:var(--raised)}

@@ -1,0 +1,7 @@
+/* Render imported data as bounded, escaped prose; never evaluate note content. */
+(function(root){'use strict';
+const label=s=>String(s).replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/[_-]/g,' ').replace(/^\w/,c=>c.toUpperCase()).replace(/\b(hp|ac|xp|dc|dm|str|dex|con|int|wis|cha)\b/gi,w=>w.toUpperCase());
+function readable(value){if(typeof value==='string'){const trimmed=value.trim();if((trimmed.startsWith('{')||trimmed.startsWith('[')||(trimmed.startsWith('"')&&trimmed.endsWith('"')))&&trimmed.length<=100000){try{return readable(JSON.parse(trimmed))}catch{}}return value}
+ const lines=[];let items=0;function walk(v,heading='',depth=0){if(++items>200||depth>5){lines.push('Additional details are retained in the original record.');return}if(v===null||v===undefined)return;if(typeof v!=='object'){lines.push((heading?label(heading)+': ':'')+(typeof v==='boolean'?(v?'Yes':'No'):String(v)));return}if(heading)lines.push(label(heading));for(const [k,x] of Object.entries(v)){if(items>200)break;if(['id','jsonType','created','updated','createdString','equippedColorSchemeId','equippedDiceId','imagePath','imageUrl','allRequiredClasses','requiredRace','requiredBackground'].includes(k))continue;walk(x,Array.isArray(v)?'Item '+(Number(k)+1):k,depth+1)}}walk(value);return lines.join('\n')}
+root.DMOS_NOTES={readable};if(typeof module==='object')module.exports=root.DMOS_NOTES;
+})(typeof window!=='undefined'?window:globalThis);

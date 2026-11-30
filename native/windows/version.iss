@@ -1,1 +1,1 @@
-#define DMOSVersion "1.4.4"
+#define DMOSVersion "1.5.0"
