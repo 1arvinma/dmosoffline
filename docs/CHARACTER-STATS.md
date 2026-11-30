@@ -23,3 +23,7 @@ Automatic passive Perception is 10 + Wisdom modifier + the applicable Perception
 Character cards and shared sheets show passive Perception. DM note exports include readable stat explanations, feature reminders, choices to check, and DM annotations. Structured annotations and older imported records display labeled text; original stored data is preserved. Internal record IDs and unused source catalogs are omitted from this readable view.
 
 Calculation settings survive normal saves, party/campaign exports and full-workspace backups. Class feature, equipment and spell effects outside the supported formulas remain explicit table choices.
+
+## Player invites
+
+New standalone player forms use the same offline calculator as the DM editor. Players choose average or recorded HP, armor or defense, a shield, Perception training, and explicit bonuses. The form previews derived values as scores are assigned and includes its calculation settings in the downloaded character file. Import recalculates these values before the DM reviews the character. New submissions start at full HP. Older player forms without calculation settings default to class-average HP and unarmored AC for recognized classes; custom classes keep recorded HP. The DM should check all defense and training choices. Forms generated before this release need to be regenerated to show the new controls.
