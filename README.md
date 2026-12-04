@@ -1,10 +1,12 @@
-# DMOS Offline 1.7.0
+# DMOS Offline 1.8.0
 
 [![Downloads](https://img.shields.io/github/downloads/1arvinma/dmosoffline/total)](https://github.com/1arvinma/dmosoffline/releases)
 [![Give feedback](https://img.shields.io/badge/Give_feedback-GitHub_Issues-aaca79)](https://github.com/1arvinma/dmosoffline/issues/new/choose)
 
 An offline campaign manager for Windows and Android, with a browser version for development.
 
+- Table opens your campaign with party HP, quick character tools, initiative, active scene notes and one-tap navigation.
+- Immediate local saves for actions and fast autosave for Table notes.
 - Campaigns, party sheets, combat, journals, dice and generators.
 - Phone navigation tabs and a balanced dice/music dock with expandable dice tools.
 - Automatic HP, armor class and passive Perception, with recorded/custom overrides.
