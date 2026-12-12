@@ -1,4 +1,4 @@
-# DMOS Offline 1.8.0
+# DMOS Offline 1.9.0
 
 [![Downloads](https://img.shields.io/github/downloads/1arvinma/dmosoffline/total)](https://github.com/1arvinma/dmosoffline/releases)
 [![Give feedback](https://img.shields.io/badge/Give_feedback-GitHub_Issues-aaca79)](https://github.com/1arvinma/dmosoffline/issues/new/choose)
@@ -7,6 +7,7 @@ An offline campaign manager for Windows and Android, with a browser version for 
 
 - Table opens your campaign with party HP, quick character tools, initiative, active scene notes and one-tap navigation.
 - Immediate local saves for actions and fast autosave for Table notes.
+- Journal note uploads and drops (text, Markdown, Journal JSON), pasted text, scene creation and Android Share to DMOS.
 - Campaigns, party sheets, combat, journals, dice and generators.
 - Phone navigation tabs and a balanced dice/music dock with expandable dice tools.
 - Automatic HP, armor class and passive Perception, with recorded/custom overrides.
@@ -33,13 +34,13 @@ The download counter counts GitHub release asset downloads, including repeat dow
 
 ## Party files
 
-Use **Export party** on Overview or Party to save the active party. **Import party** on Overview creates a campaign copy; **Party → Import character files** adds selected characters to the current party. Party files include character notes and DM annotations; review them before sharing.
+Use **Export party** on Overview or Party to save the active party. **Import party** on Overview creates a campaign copy; **Party â†’ Import character files** adds selected characters to the current party. Party files include character notes and DM annotations; review them before sharing.
 
 Players can send a 5e Companion `.cah` export instead of completing a new form. Review final ability scores, HP and AC before adding the character. [Import guide](docs/COMPANION-IMPORT.md).
 
 ## Books and content packs
 
-Use **Books & rules → Add PDF books** for PDFs, or **Content packs → Import content ZIP** for prepared packs. Content is indexed locally. Keep original PDF/ZIP files for moving your library to another device. [Content-pack guide](docs/CONTENT-PACKS.md).
+Use **Books & rules â†’ Add PDF books** for PDFs, or **Content packs â†’ Import content ZIP** for prepared packs. Content is indexed locally. Keep original PDF/ZIP files for moving your library to another device. [Content-pack guide](docs/CONTENT-PACKS.md).
 
 ## Credits and licenses
 
