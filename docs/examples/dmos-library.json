@@ -1,0 +1,127 @@
+{
+  "format": "dmos-library",
+  "version": 1,
+  "records": [
+    {
+      "id": "example-pc",
+      "type": "PC",
+      "title": "Mina",
+      "mode": "Archivist",
+      "body": "Original homebrew example. Review and edit before play.",
+      "source": "Original homebrew · DMOS Online GPT plugin",
+      "provenance": "Homebrew",
+      "artwork": {
+        "prompt": "Original ink illustration; no text.",
+        "references": [
+          "A local reference image chosen by the GM."
+        ]
+      },
+      "mechanics": {
+        "hp": 20,
+        "maxHp": 20,
+        "ac": 14,
+        "level": 3,
+        "className": "Rogue",
+        "race": "Human",
+        "abilities": {
+          "str": 10,
+          "dex": 16,
+          "con": 12,
+          "int": 13,
+          "wis": 14,
+          "cha": 8
+        }
+      }
+    },
+    {
+      "id": "example-npc",
+      "type": "NPC",
+      "title": "Example NPC",
+      "mode": "Archivist",
+      "body": "Original homebrew example. Review and edit before play.",
+      "source": "Original homebrew · DMOS Online GPT plugin",
+      "provenance": "Homebrew",
+      "artwork": {
+        "prompt": "Original ink illustration; no text.",
+        "references": [
+          "A local reference image chosen by the GM."
+        ]
+      }
+    },
+    {
+      "id": "example-monster",
+      "type": "Monster",
+      "title": "Example Monster",
+      "mode": "Archivist",
+      "body": "Original homebrew example. Review and edit before play.",
+      "source": "Original homebrew · DMOS Online GPT plugin",
+      "provenance": "Homebrew",
+      "artwork": {
+        "prompt": "Original ink illustration; no text.",
+        "references": [
+          "A local reference image chosen by the GM."
+        ]
+      }
+    },
+    {
+      "id": "example-encounter",
+      "type": "Encounter",
+      "title": "Example Encounter",
+      "mode": "Archivist",
+      "body": "Original homebrew example. Review and edit before play.",
+      "source": "Original homebrew · DMOS Online GPT plugin",
+      "provenance": "Homebrew",
+      "artwork": {
+        "prompt": "Original ink illustration; no text.",
+        "references": [
+          "A local reference image chosen by the GM."
+        ]
+      }
+    },
+    {
+      "id": "example-item",
+      "type": "Item",
+      "title": "Example Item",
+      "mode": "Archivist",
+      "body": "Original homebrew example. Review and edit before play.",
+      "source": "Original homebrew · DMOS Online GPT plugin",
+      "provenance": "Homebrew",
+      "artwork": {
+        "prompt": "Original ink illustration; no text.",
+        "references": [
+          "A local reference image chosen by the GM."
+        ]
+      }
+    },
+    {
+      "id": "example-location",
+      "type": "Location",
+      "title": "Example Location",
+      "mode": "Archivist",
+      "body": "Original homebrew example. Review and edit before play.",
+      "source": "Original homebrew · DMOS Online GPT plugin",
+      "provenance": "Homebrew",
+      "artwork": {
+        "prompt": "Original ink illustration; no text.",
+        "references": [
+          "A local reference image chosen by the GM."
+        ]
+      }
+    },
+    {
+      "id": "example-prompt",
+      "type": "Prompt",
+      "title": "Example Prompt",
+      "mode": "Archivist",
+      "body": "Original watercolor landscape, bridge at dawn, no text.",
+      "source": "Original homebrew · DMOS Online GPT plugin",
+      "provenance": "Homebrew",
+      "artwork": {
+        "prompt": "Original ink illustration; no text.",
+        "references": [
+          "A local reference image chosen by the GM."
+        ]
+      }
+    }
+  ]
+}

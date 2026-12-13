@@ -1,5 +1,6 @@
 (function(root){
 'use strict';
+if(!root.DMOS_WORLD&&typeof require==='function')root.DMOS_WORLD=require('./world-core.js');
 const VERSION=1;
 const MODES={Archivist:'2014 rules workspace',Sage:'2024 rules workspace',Oracle:'Custom rules workspace'};
 const CONDITIONS=['Blinded','Charmed','Deafened','Frightened','Grappled','Incapacitated','Invisible','Paralyzed','Petrified','Poisoned','Prone','Restrained','Stunned','Unconscious','Exhaustion'];
@@ -10,7 +11,7 @@ const pick=a=>a[int(0,a.length-1)];
 const mod=n=>Math.floor((Number(n)-10)/2);
 const signed=n=>n>=0?'+'+n:String(n);
 function roll(input){
- const original=String(input).trim();let s=original.toLowerCase().replace(/\s+/g,'');if(s.length>100)throw Error('Keep dice expressions under 100 characters.');
+ const original=String(input).trim();let s=(root.DMOS_I18N?root.DMOS_I18N.latin(original):original.replace(/[۰-۹٠-٩]/g,c=>String(c.charCodeAt(0)>1775?c.charCodeAt(0)-1776:c.charCodeAt(0)-1632))).toLowerCase().replace(/\s+/g,'');if(s.length>100)throw Error('Keep dice expressions under 100 characters.');
  s=s.replace(/^advd20/,'2d20kh1').replace(/^disd20/,'2d20kl1').replace(/^adv$/,'2d20kh1').replace(/^dis$/,'2d20kl1');
  if(!s)throw Error('Enter dice such as 2d6+3 or advd20+5.');
  const tokens=s.match(/[+-]?[^+-]+/g);if(!tokens||tokens.join('')!==s||tokens.length>20)throw Error('Use dice and numeric modifiers, such as 2d6+1d4+3.');
@@ -57,6 +58,7 @@ function cleanCampaign(raw,preserveIds=false){preserveIds=preserveIds===true;con
  if(Array.isArray(raw.sourceIds))c.sourceIds=array(raw.sourceIds,100).map(id=>text(id,100));
  if(raw.migration)c.migration={format:text(raw.migration.format,100),filename:text(raw.migration.filename,150),warnings:array(raw.migration.warnings,20).map(w=>text(w,1000))};
  c.sessionBoard=cleanBoard(raw.sessionBoard,idFor,pcMap,libraryMap);
+ if(root.DMOS_WORLD){const maps={'actor':ids,'pc':pcMap,'library':libraryMap,'scene':new Map((raw.sessionBoard?.cards||[]).map((x,i)=>[x.id,c.sessionBoard.cards[i].id])),'note':new Map((raw.notes||[]).map((x,i)=>[x.id,c.notes[i].id]))};const remap=ref=>{const at=ref.indexOf(':'),kind=ref.slice(0,at),old=ref.slice(at+1);return kind==='campaign'?'campaign:'+c.id:maps[kind]?.has(old)?kind+':'+maps[kind].get(old):ref};c.world=root.DMOS_WORLD.clean(raw.world,remap,idFor)}
  c.messages=array(raw.messages,150).map(m=>({role:m.role==='user'?'user':'assistant',text:text(m.text,12000)}));return c;
 }
 function parseImport(input,filename='Imported party'){const raw=typeof input==='string'?JSON.parse(input):input;if(raw?.schemaVersion!==undefined&&(!Number.isInteger(raw.schemaVersion)||raw.schemaVersion<1||raw.schemaVersion>(root.DMOS_RELEASE?.schemaVersion||3)))throw Error('This save schema requires a newer DMOS version.');if(raw?.format!=='dmos-independent'){if(raw?.format)throw Error('Unrecognized export format.');return[migrateLegacy(raw,filename)]}if(raw.version!==VERSION)throw Error('This DMOS export version is not supported.');if(raw.kind==='party'){const c=newCampaign(text(raw.name,100)||'Imported party',Object.hasOwn(MODES,raw.mode)?raw.mode:'Archivist');c.party=array(raw.party,200);return[cleanCampaign(c)]}if(raw.kind==='campaign')return[cleanCampaign(raw.campaign)];if(raw.kind==='workspace'){const cs=array(raw.campaigns,100);if(!cs.length)throw Error('The backup contains no campaigns.');return cs.map(c=>cleanCampaign(c))}throw Error('Unrecognized export type.')}
@@ -94,6 +96,8 @@ const DATA={
  rumors:['The old well is dry, but someone lowers a bucket every midnight.','A merchant pays generously for maps with one particular hill missing.','The new magistrate has never been seen in daylight.','There is a room at the inn nobody can remember entering.','The missing caravan’s horses returned wearing new tack.','The lighthouse sends signals to something inland.']
 };
 function generate(type,mode,opts={}){
+ if(opts.lang==='fa'){const seeds={"NPC": ["نگهبان پل", "نقش: نگهبانی خسته\nخواسته: عبور امن مسافران\nراز: نامه‌ای بی‌نام دریافت کرده است.\nدر میز: در برابر یک لطف روشن، سرنخ می‌دهد."], "Location": ["برج کنار رود", "ظاهر: برجی نیمه‌ویران کنار آب\nفشار: سطح آب بالا می‌آید.\nکشف: نشانه‌ای به یکی از مکان‌های کارزار شما اشاره می‌کند.\nپاداش: پناهگاه یا اطلاعات محلی"], "Tavern": ["فانوس خاموش", "میزبان: مسافری بازنشسته\nخوراک: خورش عدس با ادویه\nفضا: گرم و شلوغ\nشایعه: کسی هر شب کنار چاه خالی می‌ایستد.\nقیمت‌ها را با اقتصاد کارزار هماهنگ کنید."], "Creature": ["کمین‌گر خرابه", "طرح دست‌ساز؛ درجهٔ چالش تعیین نشده است.\nرفتار: از پوشش استفاده می‌کند و هنگام خطر عقب می‌نشیند.\nنقطهٔ ضعف داستانی: صدای بلند حواسش را پرت می‌کند.\nپیش از بازی آمار، توانایی‌ها و آسیب را خودتان تعیین و بررسی کنید."], "Encounter": ["گذرگاه بسته", "هدف: رساندن شاهد به جای امن\nمخالفان: گشتی نگران؛ آمار مناسب گروه را از منابع انتخاب کنید.\nزمین: پل باریک و راه فرعی\nراه غیرنبردی: پیشنهاد عبور امن\nسختی محاسبه نشده است؛ منابع گروه را بررسی کنید."], "Item": ["کلید نقره‌ای", "ظاهر: کلیدی با دستهٔ شکسته\nپیشینه: یادگار یک راهنما\nکاربرد: سرنخ یا ابزار معمولی\nگره: صاحب قبلی دنبال آن است.\nپاداش مکانیکی یا ارزش بازار تعیین نشده است."], "Quest": ["پیش از زنگ", "آغاز: پیک نامه‌ای برای شخصی گمشده می‌آورد.\nحامی: بازرگانی محلی\nپیچش: شاهد حقیقت را دربارهٔ رویدادی دیگر می‌گوید.\nسه گام: کشف سرنخ، انتخاب پرهزینه، روبه‌روشدن با پیامد\nحامی را به رابطه‌ای موجود در گروه پیوند دهید."], "Rumor": ["حرف جاده", "می‌گویند اتاقی در مهمان‌خانه هست که کسی ورود به آن را به یاد نمی‌آورد.\nحقیقت پیشنهادی: سوءتفاهمی با یک سرنخ مفید\nمنبع: مسافری محلی"], "Puzzle": ["چهار فانوس", "طرح: فانوس‌ها با سپیده، ظهر، غروب و نیمه‌شب علامت دارند.\nراه‌حل: روشن‌کردن به ترتیب گذر روز\nسرنخ: نقاشی مسیر خورشید\nخطا: فانوس‌ها خاموش می‌شوند و دوباره می‌توان آزمود.\nراه‌حل خلاقانهٔ سازگار با داستان را نیز بپذیرید."]};if(!seeds[type])throw Error('Choose a generator.');const [title,body]=seeds[type];return{id:uid(),title,body:(mode==='Oracle'?'بذر EverFlame: جناح، تبار و منطقه را از جهان خودتان انتخاب کنید؛ واقعیت رسمی فرض نشده است.\n\n':'')+body,type,mode,source:'ایده‌ساز محلی · دست‌ساز قابل ویرایش',time:new Date().toISOString()}}
+ 
  const level=num(opts.level,1,20,3),name=pick(DATA.first)+' '+pick(DATA.last);let title='',body='';const theme=mode==='Oracle'?'EverFlame seed: choose a fitting faction, ancestry, and region from your own canon. No canon facts are assumed.\n\n':'';
  switch(type){
  case 'NPC':title=name;body=`Occupation: ${pick(DATA.job)}\nManner: ${pick(DATA.trait)}\nWants to ${pick(DATA.want)}.\nSecret: ${pick(DATA.secret)}.\nAt the table: offers a useful lead in exchange for a concrete favor.`;break;

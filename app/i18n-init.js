@@ -1,0 +1,2 @@
+/* Runs in <head>, before any page content, to avoid an incorrect startup direction. */
+(()=>{try{const p=JSON.parse(localStorage.getItem('dmos.display')||'null')||JSON.parse(localStorage.getItem('dmos.independent.v1')||'{}').settings||{};document.documentElement.lang=p.uiLanguage==='fa'?'fa':'en';document.documentElement.dir=p.uiLanguage==='fa'?'rtl':'ltr'}catch{document.documentElement.lang='en';document.documentElement.dir='ltr'}})();

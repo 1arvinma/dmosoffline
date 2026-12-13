@@ -16,3 +16,6 @@ Content and artwork: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). 
 DMOS code: Unlicense (LICENSE). PDF.js 6.4.299 legacy: Apache-2.0 plus bundled font, character-map, ICC and WASM notices, retained under app/viewer/pdfjs in full bundles. Electron 45.0.0: MIT and bundled third-party notices, retained in Windows packages. These notices are not replaced by DMOS's Unlicense.
 
 
+
+## Persian font
+Vazirmatn v33.003 by Saber Rastikerdar and contributors, bundled under the SIL Open Font License 1.1. Font license and authors are in app/fonts. Source: https://github.com/rastikerdar/vazirmatn/tree/v33.003 .
