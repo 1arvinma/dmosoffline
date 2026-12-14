@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.2 — Persian runtime and Journal relationships
+
+- Removed the background translation observer; translate at render and user-interaction boundaries. Native language changes are deferred and run on the Android UI thread.
+- Keep recovery active throughout a Persian session and capture native failures locally for review in Android Settings. On-device crash confirmation remains pending.
+- Fixed RTL dock placement, workspace scrolling and HP fraction direction.
+- Moved Relationships into Journal sections; existing relationship records and links are retained.
+
+
 ## 2.0.1 — Interface and language recovery
 
 - Replaced repeated authored-text wrapping with CSS direction handling and batched translation updates; observers disconnect during their own writes.

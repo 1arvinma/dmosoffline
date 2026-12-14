@@ -18,7 +18,7 @@
 | Journal & Library | Keep searchable campaign records, import notes as notes/scenes, and preview cards copied from the DMOS Online GPT plugin. |
 | Visual library | Store original images locally, reuse artwork across records, keep alternatives, crop, rotate and make tokens. |
 | Maps & player display | Calibrate a grid, place linked tokens, measure and reveal areas. Show an approved player view in a desktop window or phone view, updating it explicitly. |
-| Relationships | Connect people, places and scenes with labeled relationships, privacy flags and source attribution. |
+| Journal relationships | Open Journal → Relationships to connect people, places and scenes with labeled relationships, privacy flags and source attribution. |
 | Local references | Search local PDFs; use Archivist (2014), Sage (2024) or Oracle (EverFlame) workspaces and optional content packs. |
 | Everyday tools | Quick dice, device music controls, printable/shareable sheets, screenshot feedback and local procedural inspiration. |
 

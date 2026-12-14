@@ -5,7 +5,7 @@ window.DMOS_LOCALE_FA={
   "Combat": "کامبت",
   "Session Board": "بورد جلسه",
   "Session journal": "دفتر جلسه",
-  "Journal": "دفتر",
+  "Journal": "دفتر جلسه",
   "Visual library": "گالری",
   "Maps": "نقشه‌ها",
   "Relationships": "ارتباط‌ها",
@@ -817,5 +817,10 @@ window.DMOS_LOCALE_FA={
   "Add PDF books": "افزودن PDF",
   "Search offline": "جست‌وجوی آفلاین",
   "Book": "کتاب",
-  "All enabled books": "همهٔ کتاب‌های فعال"
+  "All enabled books": "همهٔ کتاب‌های فعال",
+  "Journal sections": "بخش‌های دفتر",
+  "Campaign records": "اطلاعات کمپین",
+  "Notes and connected people, places and scenes.": "یادداشت‌ها و ارتباط آدم‌ها، مکان‌ها و سین‌ها.",
+  "Local diagnostics": "گزارش خطای محلی",
+  "Review before sharing": "قبل از فرستادن بررسی کن"
 };
