@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Keep Initiative in English throughout the Persian interface and tutorial.
+
 ## 2.0.2 — Persian runtime and Journal relationships
 
 - Removed the background translation observer; translate at render and user-interaction boundaries. Native language changes are deferred and run on the Android UI thread.
