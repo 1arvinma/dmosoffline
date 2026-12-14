@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.1 — Interface and language recovery
+
+- Replaced repeated authored-text wrapping with CSS direction handling and batched translation updates; observers disconnect during their own writes.
+- Added Android recovery for interrupted Persian startup and WebView renderer failures. Recovery opens English and preserves campaigns and books. Physical-device confirmation remains required.
+- Added saved desktop navigation ordering with drag, arrow controls and Alt+Arrow keyboard controls.
+- Fixed RTL content sizing and phone campaign-header overflow. Grouped secondary Table tools and reduced button crowding.
+- Removed the separate glossary; Books & rules remains the rules lookup.
+- Added page history for mouse back/forward buttons and Alt+Left/Right, including native Windows input handling.
+- Reworded Persian controls in a conversational tone and kept game names in English/Finglish.
+
+
 ## 2.0.0 — World & Language — 2026-12-13
 
 - English/Persian first-run guide and visual tour using real controls. Update startup explains changes only; normal launches stay quiet. Help stays available in Settings.

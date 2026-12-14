@@ -22,7 +22,7 @@
 | Local references | Search local PDFs; use Archivist (2014), Sage (2024) or Oracle (EverFlame) workspaces and optional content packs. |
 | Everyday tools | Quick dice, device music controls, printable/shareable sheets, screenshot feedback and local procedural inspiration. |
 
-English and Persian interfaces include right-to-left layout, a bundled font, a bilingual glossary and independent digit/content-language settings. Display preferences preserve saved writing and original source rules.
+English and Persian interfaces include right-to-left layout, a bundled font, independent digit/content-language settings. Display preferences preserve saved writing and original source rules.
 
 ## Get started
 
@@ -105,7 +105,7 @@ Code: Unlicense. SRD 5.1 and SRD 5.2.1: CC BY 4.0. Vazirmatn: SIL Open Font Lice
 | کتاب‌ها | جست‌وجوی PDF محلی و فضای آرشیویست ۲۰۱۴، سیج ۲۰۲۴ یا اوراکل EverFlame؛ افزودن کتاب و بستهٔ سازگار. |
 | ابزارهای روزانه | تاس سریع، کنترل موسیقی دستگاه، چاپ و اشتراک برگه، بازخورد با تصویر اختیاری و ایده‌ساز محلی. |
 
-رابط فارسی راست‌به‌چپ، فونت همراه و واژه‌نامهٔ دوزبانه دارد. زبان رابط، زبان محتوای کارزار و شکل اعداد مستقل‌اند. تغییر نمایش، نوشتهٔ ذخیره‌شده و قواعد منبع را بازنویسی نمی‌کند.
+رابط فارسی راست‌به‌چپ، فونت همراه و چیدمان راست‌به‌چپ دارد. زبان رابط، زبان محتوای کارزار و شکل اعداد مستقل‌اند. تغییر نمایش، نوشتهٔ ذخیره‌شده و قواعد منبع را بازنویسی نمی‌کند.
 
 ### شروع کار
 
